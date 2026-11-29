@@ -1,76 +1,47 @@
-/* --- FILTER BUTTONS --- */
-.filter-controls {
+/* --- CONTACT FORM --- */
+#contact-form {
   display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 500px;
+  margin-bottom: 35px;
 }
 
-.filter-btn {
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
   background-color: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
-  padding: 8px 16px;
+  padding: 10px 12px;
   font-family: var(--font-main);
   font-size: var(--font-size-sm);
-  cursor: pointer;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
-.filter-btn:hover {
-  border-color: var(--color-accent-hover);
+.form-group input[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+  border-color: #f87171;
 }
 
-.filter-btn.active {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-  font-weight: 600;
+.error-message {
+  color: #f87171;
+  font-size: 0.85rem;
 }
 
-#status-message {
+#form-status {
   color: var(--text-secondary);
   font-size: var(--font-size-sm);
-  margin-bottom: 12px;
-}
-
-/* --- TABLE STYLING --- */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: var(--bg-surface);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  margin-bottom: 35px;
-}
-
-caption {
-  text-align: left;
   font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: 10px;
-}
-
-th, td {
-  padding: 14px 16px;
-  text-align: left;
-  border-bottom: 1px solid var(--border-color);
-}
-
-thead {
-  background-color: var(--table-header-bg);
-}
-
-tbody tr:nth-child(even) {
-  background-color: var(--table-zebra-bg);
-}
-
-td a {
-  color: var(--color-accent-hover);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-td a:hover {
-  text-decoration: underline;
 }
